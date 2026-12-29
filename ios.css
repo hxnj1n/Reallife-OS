@@ -814,3 +814,155 @@ button {
         font-size: 36px;
     }
 }
+/* =========================================
+   PHONE REVIEW SCREEN
+========================================= */
+
+.review-screen {
+    min-height: 100vh;
+    padding: 65px 20px;
+    background: #f7f7f7;
+    color: #171717;
+    box-sizing: border-box;
+}
+
+.review-container {
+    width: 100%;
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 40px;
+    background: #ffffff;
+    border: 1px solid #eeeeee;
+    border-radius: 18px;
+    text-align: center;
+    box-sizing: border-box;
+}
+
+.review-eyebrow {
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: #888888;
+    margin-bottom: 20px;
+}
+
+.review-container h1 {
+    font-size: clamp(27px, 5vw, 38px);
+    margin: 0 0 12px;
+}
+
+#reviewPhoneName {
+    color: #777777;
+    margin-bottom: 25px;
+}
+
+.star-rating {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    margin: 20px 0 10px;
+}
+
+.star-rating button {
+    border: none;
+    background: transparent;
+    color: #cccccc;
+    font-size: 42px;
+    padding: 3px;
+    cursor: pointer;
+    transition: color 0.2s, transform 0.2s;
+}
+
+.star-rating button.selected {
+    color: #f5b400;
+}
+
+.star-rating button:active {
+    transform: scale(1.15);
+}
+
+#ratingText {
+    color: #777777;
+    font-size: 13px;
+    margin-bottom: 30px;
+}
+
+.review-container label {
+    display: block;
+    text-align: left;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+#reviewText {
+    display: block;
+    width: 100%;
+    min-height: 140px;
+    resize: vertical;
+    border: 1px solid #dddddd;
+    border-radius: 9px;
+    padding: 15px;
+    font: inherit;
+    box-sizing: border-box;
+    outline: none;
+}
+
+#reviewText:focus {
+    border-color: #777777;
+}
+
+#submitReview,
+#skipReview {
+    display: block;
+    width: 100%;
+    padding: 15px;
+    border-radius: 8px;
+    margin-top: 15px;
+    font-weight: bold;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+#submitReview {
+    background: #111111;
+    color: #ffffff;
+    border: none;
+}
+
+#submitReview:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+#skipReview {
+    background: #ffffff;
+    border: 1px solid #dddddd;
+    color: #171717;
+}
+
+#reviewMessage {
+    margin-top: 15px;
+    font-size: 13px;
+    color: #666666;
+    line-height: 1.5;
+}
+
+/* MOBILE AND TABLET */
+
+@media (max-width: 600px) {
+    .review-screen {
+        padding: 35px 15px;
+    }
+
+    .review-container {
+        padding: 28px 18px;
+    }
+
+    .star-rating {
+        gap: 4px;
+    }
+
+    .star-rating button {
+        font-size: 36px;
+    }
+}
