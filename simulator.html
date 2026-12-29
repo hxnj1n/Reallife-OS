@@ -1,0 +1,95 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Reallife OS - Simulator</title>
+
+    <link rel="stylesheet" href="simulator.css">
+</head>
+
+<body>
+
+    <header class="simulator-header">
+
+        <a href="index.html" class="brand">
+            Reallife OS
+        </a>
+
+        <div class="header-right">
+            <span>Simulator Environment</span>
+
+            <a href="index.html">Exit Simulator</a>
+        </div>
+
+    </header>
+
+    <main>
+
+        <section class="welcome">
+
+            <h1>Choose your device</h1>
+
+            <p>
+                Select an operating system to begin
+                your simulation experience.
+            </p>
+
+        </section>
+
+        <section class="device-selection">
+
+            <button class="device-option"
+                    data-device="ios">
+
+                <div class="device-icon">
+                    iOS
+                </div>
+
+                <h2>Apple iPhone</h2>
+
+                <p>
+                    Experience the iPhone operating system.
+                </p>
+
+                <span>Launch iOS →</span>
+
+            </button>
+
+            <button class="device-option"
+                    data-device="oneui">
+
+                <div class="device-icon">
+                    ONE UI
+                </div>
+
+                <h2>Samsung Galaxy</h2>
+
+                <p>
+                    Experience Samsung's One UI.
+                </p>
+
+                <span>Launch One UI →</span>
+
+            </button>
+
+        </section>
+
+        <section class="device-stage" id="deviceStage">
+
+            <p>
+                Your selected device will appear here.
+            </p>
+
+        </section>
+
+    </main>
+
+    <script src="simulator.js"></script>
+
+</body>
+</html>
