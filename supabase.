@@ -1,0 +1,12 @@
+"use strict";
+
+const SUPABASE_URL = "https://zzwwsbreleemmaamonpy.supabase.co";
+
+const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_GwJofbd3vYIDZ6LxpH2OEQ_7-ebCgmp";
+
+const supabaseClient = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_PUBLISHABLE_KEY
+);
+
+console.log("Reallife OS connected to Supabase.");
