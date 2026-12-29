@@ -513,3 +513,43 @@ button {
         grid-template-columns: repeat(2,1fr);
     }
 }
+/* IPHONE PRODUCT IMAGES */
+
+.generation-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    overflow: hidden;
+}
+
+.generation-image {
+    width: 100%;
+    height: 190px;
+    object-fit: contain;
+    margin: 5px 0 15px;
+}
+
+.model-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    overflow: hidden;
+}
+
+.model-image {
+    width: 100%;
+    height: 210px;
+    object-fit: contain;
+    margin-bottom: 12px;
+}
+
+@media (max-width: 600px) {
+    .generation-image {
+        height: 145px;
+    }
+
+    .model-image {
+        height: 165px;
+    }
+}
