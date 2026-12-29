@@ -62,82 +62,78 @@ function showPage(number) {
 // PAGE 1: GENERATION
 
 function renderGenerations() {
-
     const container = document.getElementById("generationList");
-
     container.innerHTML = "";
 
     Object.keys(devices).forEach((number, index) => {
-
         const button = document.createElement("button");
-
         button.className = "generation-card";
 
         button.innerHTML = `
             <span class="number">GENERATION 0${index + 1}</span>
+            <img
+                class="generation-image"
+                src="assets/iphones/generations/iphone-${number}.webp"
+                alt="iPhone ${number}"
+                onerror="this.style.display='none'"
+            >
             <h2>iPhone ${number}</h2>
             <p>Explore the iPhone ${number} series →</p>
         `;
 
         button.addEventListener("click", () => {
-
             generation = Number(number);
             model = null;
             version = null;
 
             renderModels();
-
             showPage(2);
-
         });
 
         container.appendChild(button);
-
     });
-
 }
+
 
 
 // PAGE 2: MODEL
 
 function renderModels() {
-
     const container = document.getElementById("modelList");
-
     container.innerHTML = "";
 
     document.getElementById("modelSubtitle").textContent =
         `Select a model from the iPhone ${generation} series.`;
 
     devices[generation].models.forEach(name => {
-
         const button = document.createElement("button");
-
         button.className = "model-card";
 
+        const modelSlug = name.toLowerCase().replace(/\s+/g, "-");
+
         button.innerHTML = `
-            <div class="model-symbol">▯</div>
+            <img
+                class="model-image"
+                src="assets/iphones/models/iphone-${generation}-${modelSlug}.webp"
+                alt="iPhone ${generation} ${name}"
+                onerror="this.style.display='none'"
+            >
             <h3>${name}</h3>
             <p>iPhone ${generation} ${name}</p>
         `;
 
         button.addEventListener("click", () => {
-
             model = name;
-
             version = devices[generation].launch;
 
             renderVersions();
-
             showPage(3);
-
         });
 
         container.appendChild(button);
-
     });
-
 }
+
 
 
 // HARDWARE APPEARANCE
