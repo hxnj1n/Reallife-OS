@@ -162,7 +162,42 @@
         </div>
     </div>
 </section>
+<!-- PHONE REVIEW -->
+<section id="reviewScreen" class="review-screen hidden">
+    <div class="review-container">
+        <p class="review-eyebrow">REALLIFE OS · YOUR EXPERIENCE</p>
 
+        <h1>How was your experience?</h1>
+        <p id="reviewPhoneName">Review your simulated iPhone.</p>
+
+        <div class="star-rating" id="starRating">
+            <button type="button" data-rating="1" aria-label="1 star">★</button>
+            <button type="button" data-rating="2" aria-label="2 stars">★</button>
+            <button type="button" data-rating="3" aria-label="3 stars">★</button>
+            <button type="button" data-rating="4" aria-label="4 stars">★</button>
+            <button type="button" data-rating="5" aria-label="5 stars">★</button>
+        </div>
+
+        <p id="ratingText">Select your rating</p>
+
+        <label for="reviewText">Write your review</label>
+        <textarea
+            id="reviewText"
+            maxlength="1000"
+            placeholder="What did you think of this phone?"
+        ></textarea>
+
+        <button type="button" id="submitReview">
+            Submit Review
+        </button>
+
+        <button type="button" id="skipReview">
+            Skip for now
+        </button>
+
+        <p id="reviewMessage" role="status"></p>
+    </div>
+</section>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="supabase.js"></script>
 <script src="ios.js"></script>
