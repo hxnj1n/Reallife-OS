@@ -1,116 +1,168 @@
 
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
-
-    <title>Reallife OS - iPhone</title>
-
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reallife OS | iPhone</title>
     <link rel="stylesheet" href="ios.css">
 </head>
-
 <body>
 
-    <header class="ios-header">
+<header class="topbar">
+    <a href="index.html" class="brand">Reallife OS</a>
+    <span>iPhone Experience</span>
+    <a href="index.html" class="exit-link">Exit</a>
+</header>
 
-        <a href="index.html">Reallife OS</a>
+<main id="wizard">
 
-        <span>iOS Simulator</span>
+    <!-- PAGE 1: GENERATION -->
 
-        <a href="index.html">Exit</a>
-
-    </header>
-
-    <main>
-
-        <section class="ios-intro">
-
-            <p class="eyebrow">APPLE IPHONE EXPERIENCE</p>
-
+    <section class="wizard-page active" id="page1">
+        <div class="page-heading">
+            <p class="eyebrow">IPHONE CONFIGURATION · 01/04</p>
             <h1>Choose your iPhone.</h1>
+            <p>Select the generation you want to experience.</p>
+        </div>
 
-            <p>
-                Select an iPhone generation to begin
-                your simulation experience.
-            </p>
+        <div class="generation-grid" id="generationList"></div>
+    </section>
 
-        </section>
 
-        <section class="iphone-selection">
+    <!-- PAGE 2: MODEL -->
 
-            <h2>Available generations</h2>
+    <section class="wizard-page" id="page2">
+        <button class="back-button" data-back="1">
+            ← Back
+        </button>
 
-            <div class="iphone-grid">
+        <div class="page-heading">
+            <p class="eyebrow">IPHONE CONFIGURATION · 02/04</p>
+            <h1>Choose your model.</h1>
+            <p id="modelSubtitle">Select your preferred model.</p>
+        </div>
 
-                <button class="iphone-card"
-                        data-series="13">
+        <div class="model-grid" id="modelList"></div>
+    </section>
 
-                    <span>01</span>
-                    <h3>iPhone 13</h3>
-                    <p>2021 generation</p>
 
-                </button>
+    <!-- PAGE 3: IOS VERSION -->
 
-                <button class="iphone-card"
-                        data-series="14">
+    <section class="wizard-page" id="page3">
+        <button class="back-button" data-back="2">
+            ← Back
+        </button>
 
-                    <span>02</span>
-                    <h3>iPhone 14</h3>
-                    <p>2022 generation</p>
+        <div class="page-heading">
+            <p class="eyebrow">IPHONE CONFIGURATION · 03/04</p>
+            <h1>Choose your iOS version.</h1>
+            <p>Select the software you want installed on your virtual iPhone.</p>
+        </div>
 
-                </button>
+        <div class="version-layout">
 
-                <button class="iphone-card"
-                        data-series="15">
+            <div class="version-list" id="versionList"></div>
 
-                    <span>03</span>
-                    <h3>iPhone 15</h3>
-                    <p>2023 generation</p>
-
-                </button>
-
-                <button class="iphone-card"
-                        data-series="16">
-
-                    <span>04</span>
-                    <h3>iPhone 16</h3>
-                    <p>2024 generation</p>
-
-                </button>
-
-                <button class="iphone-card"
-                        data-series="17">
-
-                    <span>05</span>
-                    <h3>iPhone 17</h3>
-                    <p>2025 generation</p>
-
-                </button>
-
+            <div class="version-preview">
+                <div class="phone-frame preview-frame">
+                    <div class="phone-screen" id="versionPhone">
+                        <div class="status-bar">
+                            <span>9:41</span>
+                            <span>● ● ▰</span>
+                        </div>
+                        <div class="island" id="versionIsland"></div>
+                        <div class="version-screen-content">
+                            <div class="version-clock">9:41</div>
+                            <div id="versionApps" class="app-grid"></div>
+                        </div>
+                        <div class="home-indicator"></div>
+                    </div>
+                </div>
+                <h3 id="versionPhoneName">iPhone</h3>
+                <p id="versionPhoneSoftware">iOS</p>
             </div>
 
-        </section>
+        </div>
 
-        <section id="model-selection"
-                 class="model-selection">
+        <button class="continue-button" id="continueButton">
+            Continue →
+        </button>
+    </section>
 
-            <h2>Select a model</h2>
 
-            <p id="model-description">
-                Choose a generation above.
-            </p>
+    <!-- PAGE 4: FINAL PREVIEW -->
 
-            <div id="model-list"></div>
+    <section class="wizard-page" id="page4">
+        <button class="back-button" data-back="3">
+            ← Back
+        </button>
 
-        </section>
+        <div class="page-heading">
+            <p class="eyebrow">IPHONE CONFIGURATION · 04/04</p>
+            <h1>Your iPhone is ready.</h1>
+            <p>Review your configuration before launching.</p>
+        </div>
 
-    </main>
+        <div class="final-preview">
 
-    <script src="ios.js"></script>
+            <div class="phone-frame final-frame">
+                <div class="phone-screen" id="finalPhone">
+                    <div class="status-bar">
+                        <span>9:41</span>
+                        <span>● ● ▰</span>
+                    </div>
+                    <div class="island" id="finalIsland"></div>
+                    <div class="version-screen-content">
+                        <div class="version-clock">9:41</div>
+                        <div id="finalApps" class="app-grid"></div>
+                    </div>
+                    <div class="home-indicator"></div>
+                </div>
+            </div>
 
+            <div class="final-details">
+                <h2 id="finalModel">iPhone</h2>
+                <p id="finalVersion">iOS</p>
+                <button id="launchButton" class="launch-button">
+                    Launch Simulator →
+                </button>
+            </div>
+
+        </div>
+    </section>
+
+</main>
+
+<!-- RUNNING SIMULATOR -->
+
+<section id="simulator" class="simulator-view hidden">
+    <div class="simulator-toolbar">
+        <div>
+            <strong>Reallife OS</strong>
+            <span id="simulatorDeviceName"></span>
+        </div>
+        <button id="exitSimulator">Exit Simulator</button>
+    </div>
+
+    <div class="running-device">
+        <div class="phone-frame running-frame">
+            <div class="phone-screen" id="runningScreen">
+                <div class="status-bar">
+                    <span>9:41</span>
+                    <span>● ● ▰</span>
+                </div>
+                <div class="island" id="runningIsland"></div>
+                <div class="version-screen-content">
+                    <div class="version-clock">9:41</div>
+                    <div id="runningApps" class="app-grid"></div>
+                </div>
+                <div class="home-indicator"></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<script src="ios.js"></script>
 </body>
-
 </html>
