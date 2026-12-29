@@ -30,8 +30,8 @@ simulatorButtons.forEach(button => {
 
         const operatingSystem = button.dataset.os;
 
-        if (operatingSystem === "ios") {
-            alert("Reallife OS: iOS simulator coming soon!");
+        if (os === "ios") {
+    window.location.href = "ios.html";
         }
 
         else if (operatingSystem === "oneui") {
