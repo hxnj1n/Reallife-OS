@@ -347,7 +347,117 @@ document.getElementById("launchButton").addEventListener(
 );
 
 
-// EXIT SIMULATOR
+// EXIT SIMULATOR → REVIEW
+
+let selectedRating = 0;
+
+document.getElementById("exitSimulator").addEventListener(
+    "click", () => {
+        document.getElementById("simulator").classList.add("hidden");
+
+        document.getElementById("reviewScreen").classList.remove("hidden");
+
+        document.getElementById("reviewPhoneName").textContent =
+            deviceName() + " · iOS " + version;
+
+        selectedRating = 0;
+        document.getElementById("reviewText").value = "";
+        document.getElementById("ratingText").textContent =
+            "Select your rating";
+        document.getElementById("reviewMessage").textContent = "";
+
+        updateStars();
+        window.scrollTo(0, 0);
+    }
+);
+// STAR RATING
+
+function updateStars() {
+    document.querySelectorAll("#starRating button").forEach(button => {
+        const rating = Number(button.dataset.rating);
+        button.classList.toggle("selected", rating <= selectedRating);
+    });
+}
+
+document.querySelectorAll("#starRating button").forEach(button => {
+    button.addEventListener("click", () => {
+        selectedRating = Number(button.dataset.rating);
+
+        updateStars();
+
+        document.getElementById("ratingText").textContent =
+            `${selectedRating} out of 5 stars`;
+    });
+});
+
+
+// SKIP REVIEW
+
+document.getElementById("skipReview").addEventListener("click", () => {
+    document.getElementById("reviewScreen").classList.add("hidden");
+    document.getElementById("wizard").classList.remove("hidden");
+
+    showPage(4);
+});
+
+
+// SUBMIT REVIEW
+
+document.getElementById("submitReview").addEventListener(
+    "click", async () => {
+        const message = document.getElementById("reviewMessage");
+        const submitButton = document.getElementById("submitReview");
+
+        const reviewText = document.getElementById("reviewText")
+            .value.trim();
+
+        if (!selectedRating) {
+            message.textContent = "Please select a star rating.";
+            return;
+        }
+
+        if (reviewText.length > 0 && reviewText.length < 5) {
+            message.textContent =
+                "Please write at least 5 characters, or leave it blank.";
+            return;
+        }
+
+        submitButton.disabled = true;
+        message.textContent = "Submitting your review...";
+
+        try {
+            const { error } = await supabaseClient
+                .from("phone_reviews")
+                .insert([{
+                    generation: generation,
+                    model: model,
+                    rating: selectedRating,
+                    review: reviewText || null
+                }]);
+
+            if (error) throw error;
+
+            message.textContent = "Thank you! Your review was submitted.";
+
+            setTimeout(() => {
+                document.getElementById("reviewScreen")
+                    .classList.add("hidden");
+
+                document.getElementById("wizard")
+                    .classList.remove("hidden");
+
+                showPage(4);
+            }, 1200);
+
+        } catch (error) {
+            console.error("Review submission failed:", error);
+            message.textContent =
+                "Couldn't submit your review. Please try again.";
+        } finally {
+            submitButton.disabled = false;
+        }
+    }
+);
 
 document.getElementById("exitSimulator").addEventListener(
     "click", () => {
