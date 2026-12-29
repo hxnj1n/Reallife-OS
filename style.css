@@ -1,4 +1,18 @@
 
+/* ========================================
+   REALLIFE OS — MAIN STYLESHEET
+======================================== */
+
+:root {
+    --black: #080808;
+    --white: #ffffff;
+    --background: #ffffff;
+    --light-gray: #f5f5f5;
+    --gray: #777777;
+    --border: #e8e8e8;
+    --accent: #2563eb;
+}
+
 * {
     margin: 0;
     padding: 0;
@@ -7,181 +21,565 @@
 
 html {
     scroll-behavior: smooth;
+    scroll-padding-top: 90px;
 }
 
 body {
-    font-family: Arial, Helvetica, sans-serif;
-    background: #ffffff;
-    color: #111111;
+    font-family: -apple-system, BlinkMacSystemFont,
+        "Segoe UI", Roboto, Arial, sans-serif;
+    background: var(--background);
+    color: var(--black);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
 }
 
-/* Navigation */
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button {
+    font: inherit;
+}
+
+
+/* ========================================
+   NAVIGATION
+======================================== */
 
 .navbar {
+    height: 76px;
     width: 100%;
-    min-height: 76px;
-    background: #000000;
-    color: #ffffff;
+    padding: 0 7%;
+    background: #080808;
+    color: white;
+
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 0 6%;
+
+    position: sticky;
+    top: 0;
+    z-index: 100;
 }
 
-.logo {
+.brand {
     font-size: 23px;
-    font-weight: 700;
-    letter-spacing: -0.7px;
+    font-weight: 750;
+    letter-spacing: -1px;
+}
+
+.brand span {
+    color: #999999;
 }
 
 .nav-links {
     display: flex;
     align-items: center;
-    gap: 30px;
+    gap: 34px;
 }
 
 .nav-links a {
-    color: #ffffff;
-    text-decoration: none;
     font-size: 14px;
+    color: #d0d0d0;
+    transition: color 0.2s ease;
 }
 
 .nav-links a:hover {
-    color: #bbbbbb;
+    color: white;
 }
 
-/* Buttons */
-
-button {
-    cursor: pointer;
-    font-family: inherit;
+.nav-links .nav-launch {
+    background: white;
+    color: black;
+    padding: 10px 18px;
+    border-radius: 4px;
+    font-weight: 650;
 }
 
-#launchButton {
-    background: #ffffff;
-    color: #000000;
-    border: none;
-    padding: 12px 22px;
-    font-size: 14px;
-    font-weight: 600;
+.nav-links .nav-launch:hover {
+    background: #e8e8e8;
+    color: black;
 }
 
-#exploreButton {
-    margin-top: 30px;
-    padding: 14px 26px;
-    background: #111111;
-    color: #ffffff;
-    border: none;
+
+/* ========================================
+   GENERAL SECTIONS
+======================================== */
+
+.section {
+    padding-left: 9%;
+    padding-right: 9%;
 }
 
-/* Hero section */
+.eyebrow {
+    color: #777777;
+    font-size: 11px;
+    font-weight: 750;
+    letter-spacing: 2px;
+    margin-bottom: 17px;
+}
+
+
+/* ========================================
+   HERO
+======================================== */
 
 .hero {
-    min-height: 440px;
+    min-height: 570px;
+    padding: 90px 9%;
+
     display: flex;
-    flex-direction: column;
     align-items: center;
-    justify-content: center;
-    text-align: center;
-    padding: 50px 20px;
+    justify-content: space-between;
+
+    position: relative;
+    overflow: hidden;
+    background: #ffffff;
+}
+
+.hero-content {
+    max-width: 620px;
+    z-index: 2;
 }
 
 .hero h1 {
-    font-size: clamp(36px, 6vw, 64px);
-    letter-spacing: -2px;
-    margin-bottom: 20px;
+    font-size: clamp(38px, 5vw, 65px);
+    line-height: 1.12;
+    letter-spacing: -3px;
+    font-weight: 750;
+    margin-bottom: 25px;
 }
 
-.hero p {
+.hero h1 span {
+    display: block;
+    color: #888888;
+}
+
+.hero-description {
     color: #777777;
-    font-size: 17px;
-    max-width: 500px;
-    line-height: 1.7;
+    font-size: 16px;
+    max-width: 490px;
+    margin-bottom: 32px;
 }
 
-/* Simulator selection */
+.primary-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 25px;
+
+    padding: 14px 21px;
+    background: #080808;
+    color: white;
+
+    border-radius: 4px;
+    font-size: 14px;
+    font-weight: 650;
+
+    transition: background 0.2s, transform 0.2s;
+}
+
+.primary-button:hover {
+    background: #333333;
+    transform: translateY(-2px);
+}
+
+.primary-button span {
+    font-size: 20px;
+}
+
+
+/* HERO DECORATION */
+
+.hero-decoration {
+    width: 360px;
+    height: 360px;
+    position: relative;
+    margin-right: 35px;
+}
+
+.decoration-circle {
+    position: absolute;
+    border-radius: 50%;
+}
+
+.circle-one {
+    width: 310px;
+    height: 310px;
+    background: #f0f0f0;
+    top: 20px;
+    left: 20px;
+}
+
+.circle-two {
+    width: 220px;
+    height: 220px;
+    background: #e3e3e3;
+    top: 65px;
+    left: 65px;
+}
+
+.decoration-phone {
+    position: absolute;
+    width: 155px;
+    height: 285px;
+    border: 7px solid #171717;
+    border-radius: 29px;
+    background: linear-gradient(145deg, #9ca9e9, #d7b6e9, #f3c8c8);
+    top: 38px;
+    left: 105px;
+    box-shadow: 0 25px 50px #00000025;
+    overflow: hidden;
+}
+
+.decoration-island {
+    position: absolute;
+    width: 62px;
+    height: 17px;
+    background: #080808;
+    border-radius: 20px;
+    top: 8px;
+    left: 39px;
+}
+
+.decoration-time {
+    position: absolute;
+    top: 43px;
+    width: 100%;
+    text-align: center;
+    color: white;
+    font-size: 25px;
+    font-weight: 650;
+}
+
+.decoration-widget {
+    position: absolute;
+    top: 100px;
+    left: 17px;
+    width: 107px;
+    height: 70px;
+    border-radius: 12px;
+    background: #ffffff35;
+    backdrop-filter: blur(8px);
+}
+
+.decoration-icons {
+    position: absolute;
+    bottom: 20px;
+    left: 17px;
+    display: flex;
+    gap: 8px;
+}
+
+.decoration-icons i {
+    display: block;
+    width: 25px;
+    height: 25px;
+    background: #ffffffb0;
+    border-radius: 8px;
+}
+
+
+/* ========================================
+   EXPERIENCE SELECTION
+======================================== */
 
 .simulators {
-    background: #f7f7f7;
-    padding: 90px 8%;
+    padding-top: 100px;
+    padding-bottom: 110px;
+    background: #f8f8f8;
+}
+
+.section-heading {
     text-align: center;
+    margin-bottom: 55px;
 }
 
-.simulators h2,
-.about h2,
-.donate h2 {
-    font-size: 30px;
-    margin-bottom: 35px;
+.section-heading h2 {
+    font-size: clamp(30px, 4vw, 42px);
+    letter-spacing: -1.5px;
+    margin-bottom: 12px;
 }
 
-.simulator-container {
-    display: flex;
-    justify-content: center;
+.section-heading > p:last-child {
+    color: #777777;
+    font-size: 15px;
+}
+
+.simulator-grid {
+    max-width: 1000px;
+    margin: 0 auto;
+
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 25px;
-    flex-wrap: wrap;
 }
 
 .simulator-card {
-    background: #ffffff;
-    border: 1px solid #e5e5e5;
-    padding: 40px 30px;
-    width: 300px;
-    text-align: left;
+    background: white;
+    border: 1px solid #e8e8e8;
+    border-radius: 9px;
+
+    padding: 35px;
+    min-height: 315px;
+
+    display: flex;
+    flex-direction: column;
+
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
 
-.simulator-card h3 {
-    font-size: 25px;
-    margin-bottom: 15px;
+.simulator-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 40px #0000000b;
 }
 
-.simulator-card p {
+.card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 30px;
+}
+
+.system-icon {
+    width: 43px;
+    height: 43px;
+    border-radius: 12px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    font-size: 24px;
+    font-weight: 750;
+}
+
+.ios-icon {
+    background: #080808;
+    color: white;
+}
+
+.oneui-icon {
+    background: #e9efff;
+    color: #315bd5;
+}
+
+.card-label {
+    font-size: 10px;
+    font-weight: 750;
+    letter-spacing: 1.5px;
+    color: #999999;
+}
+
+.card-content h3 {
+    font-size: 27px;
+    letter-spacing: -0.8px;
+    margin-bottom: 10px;
+}
+
+.card-content p {
     color: #777777;
-    line-height: 1.6;
+    font-size: 14px;
+    line-height: 1.8;
+    max-width: 380px;
 }
 
 .simulator-button {
-    margin-top: 25px;
-    padding: 12px 20px;
-    background: #000000;
-    color: #ffffff;
+    width: 100%;
+    min-height: 48px;
+    margin-top: auto;
+    padding: 12px 17px;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
     border: none;
-}
+    border-radius: 4px;
 
-/* About and Donate */
-
-.about,
-.donate {
-    text-align: center;
-    padding: 85px 20px;
-}
-
-.about p,
-.donate p {
-    color: #777777;
-    line-height: 1.7;
-}
-
-.donate {
-    background: #f7f7f7;
-}
-
-/* Footer */
-
-footer {
-    padding: 25px;
-    text-align: center;
-    background: #000000;
-    color: #ffffff;
     font-size: 13px;
+    font-weight: 650;
+    cursor: pointer;
+
+    transition: background 0.2s, color 0.2s;
 }
 
-/* Mobile compatibility */
+.simulator-button span {
+    font-size: 19px;
+}
 
-@media (max-width: 600px) {
+.ios-button {
+    margin-top: 30px;
+    background: #080808;
+    color: white;
+}
+
+.ios-button:hover {
+    background: #333333;
+}
+
+.oneui-button {
+    margin-top: 30px;
+    background: #f0f0f0;
+    color: #555555;
+}
+
+.oneui-button:hover {
+    background: #e5e5e5;
+}
+
+
+/* ========================================
+   ABOUT
+======================================== */
+
+.about-section {
+    min-height: 430px;
+    padding-top: 100px;
+    padding-bottom: 100px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 60px;
+}
+
+.about-content {
+    max-width: 590px;
+}
+
+.about-content h2 {
+    font-size: clamp(30px, 4vw, 43px);
+    line-height: 1.2;
+    letter-spacing: -1.5px;
+    margin-bottom: 22px;
+}
+
+.about-content > p:not(.eyebrow) {
+    color: #777777;
+    font-size: 15px;
+    margin-bottom: 13px;
+}
+
+.about-number {
+    min-width: 220px;
+    padding: 35px;
+    background: #f5f5f5;
+    border-radius: 8px;
+}
+
+.about-number span {
+    font-size: 52px;
+    font-weight: 750;
+    letter-spacing: -3px;
+}
+
+.about-number p {
+    color: #777777;
+    font-size: 14px;
+}
+
+
+/* ========================================
+   DONATE
+======================================== */
+
+.donate-section {
+    padding-top: 85px;
+    padding-bottom: 90px;
+    text-align: center;
+    background: #f8f8f8;
+}
+
+.donate-section h2 {
+    font-size: clamp(30px, 4vw, 42px);
+    letter-spacing: -1.5px;
+    margin-bottom: 12px;
+}
+
+.donate-section > p:not(.eyebrow) {
+    color: #777777;
+    font-size: 15px;
+    margin-bottom: 25px;
+}
+
+.donate-coming {
+    display: inline-block;
+    padding: 10px 17px;
+    border: 1px solid #dddddd;
+    border-radius: 4px;
+    color: #777777;
+    font-size: 12px;
+}
+
+
+/* ========================================
+   FOOTER
+======================================== */
+
+.footer {
+    min-height: 120px;
+    padding: 30px 9%;
+    background: #080808;
+    color: white;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.footer-brand {
+    font-size: 17px;
+    font-weight: 750;
+}
+
+.footer p,
+.footer span {
+    color: #999999;
+    font-size: 12px;
+}
+
+
+/* ========================================
+   RESPONSIVE DESIGN
+======================================== */
+
+@media (max-width: 850px) {
+
+    .hero {
+        padding-top: 75px;
+        padding-bottom: 75px;
+    }
+
+    .hero-decoration {
+        transform: scale(0.8);
+        margin-right: -35px;
+    }
+
+    .section {
+        padding-left: 6%;
+        padding-right: 6%;
+    }
+
     .navbar {
-        padding: 15px 5%;
-        flex-wrap: wrap;
-        gap: 15px;
+        padding: 0 5%;
+    }
+
+    .simulator-card {
+        padding: 27px;
+    }
+}
+
+
+@media (max-width: 650px) {
+
+    .navbar {
+        height: 65px;
+    }
+
+    .brand {
+        font-size: 20px;
     }
 
     .nav-links {
@@ -189,15 +587,86 @@ footer {
     }
 
     .nav-links a {
-        font-size: 12px;
+        font-size: 11px;
     }
 
-    #launchButton {
-        padding: 10px 13px;
-        font-size: 12px;
+    .nav-links .nav-launch {
+        padding: 8px 10px;
+    }
+
+    .hero {
+        min-height: auto;
+        padding: 75px 7% 85px;
+    }
+
+    .hero h1 {
+        font-size: 42px;
+        letter-spacing: -2px;
+    }
+
+    .hero-decoration {
+        display: none;
+    }
+
+    .hero-description {
+        font-size: 14px;
+    }
+
+    .simulators {
+        padding-top: 75px;
+        padding-bottom: 75px;
+    }
+
+    .simulator-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
     }
 
     .simulator-card {
-        width: 100%;
+        min-height: 290px;
+    }
+
+    .section-heading {
+        margin-bottom: 35px;
+    }
+
+    .about-section {
+        padding-top: 75px;
+        padding-bottom: 75px;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 30px;
+    }
+
+    .about-number {
+        min-width: 0;
+    }
+
+    .donate-section {
+        padding-top: 75px;
+        padding-bottom: 75px;
+    }
+
+    .footer {
+        flex-direction: column;
+        text-align: center;
+        gap: 8px;
+        padding: 30px 5%;
+    }
+}
+
+
+@media (max-width: 360px) {
+
+    .nav-links {
+        gap: 9px;
+    }
+
+    .nav-links a {
+        font-size: 10px;
+    }
+
+    .hero h1 {
+        font-size: 35px;
     }
 }
